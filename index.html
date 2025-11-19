@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCM Basant City - Smart Closet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <div class="school-badge" data-testid="school-badge">
+                <i class="fas fa-graduation-cap"></i>
+                <span>BCM Basant City</span>
+            </div>
+            <h1 class="hero-title" data-testid="hero-title">Smart Closet</h1>
+            <p class="hero-subtitle" data-testid="hero-subtitle">
+                Buy, sell, or donate school uniforms within our community
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalItems">0</span>
+                    <span class="stat-label">Available Items</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" id="freeDonations">0</span>
+                    <span class="stat-label">Free Donations</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <div class="tabs-list" data-testid="main-tabs">
+                <button class="tab-btn active" data-tab="browse" data-testid="browse-tab">
+                    <i class="fas fa-shopping-bag"></i>
+                    Browse Uniforms
+                </button>
+                <button class="tab-btn" data-tab="upload" data-testid="upload-tab">
+                    <i class="fas fa-upload"></i>
+                    List Your Uniform
+                </button>
+            </div>
+
+            <!-- Browse Tab -->
+            <div class="tab-content active" id="browse-tab">
+                <!-- Filters -->
+                <div class="filters-section" data-testid="filters-section">
+                    <div class="filter-group">
+                        <label for="type-filter">Uniform Type</label>
+                        <select id="type-filter" data-testid="type-filter">
+                            <option value="all">All Types</option>
+                            <option value="shirt">Shirt</option>
+                            <option value="pants">Pants</option>
+                            <option value="skirt">Skirt</option>
+                            <option value="blazer">Blazer</option>
+                            <option value="tie">Tie</option>
+                            <option value="sweater">Sweater</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="listing-filter">Listing Type</label>
+                        <select id="listing-filter" data-testid="listing-filter">
+                            <option value="all">All Listings</option>
+                            <option value="sell">For Sale</option>
+                            <option value="donate">Free Donation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Uniforms Grid -->
+                <div class="uniforms-grid" id="uniformsGrid" data-testid="uniforms-grid">
+                    <!-- Uniforms will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <!-- Upload Tab -->
+            <div class="tab-content" id="upload-tab">
+                <div class="upload-card">
+                    <div class="card-header">
+                        <h2 class="upload-title" data-testid="upload-form-title">List Your Uniform</h2>
+                        <p class="card-description">Fill in the details to list your uniform for sale or donation</p>
+                    </div>
+                    
+                    <form id="uniformForm" class="upload-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="seller_name">Your Name *</label>
+                                <input type="text" id="seller_name" name="seller_name" data-testid="seller-name-input" required placeholder="Enter your name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact_info">Contact Info *</label>
+                                <input type="text" id="contact_info" name="contact_info" data-testid="contact-input" required placeholder="Phone or email">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="uniform_type">Uniform Type *</label>
+                                <select id="uniform_type" name="uniform_type" data-testid="uniform-type-select" required>
+                                    <option value="">Select type</option>
+                                    <option value="shirt">Shirt</option>
+                                    <option value="pants">Pants</option>
+                                    <option value="skirt">Skirt</option>
+                                    <option value="blazer">Blazer</option>
+                                    <option value="tie">Tie</option>
+                                    <option value="sweater">Sweater</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="size">Size *</label>
+                                <input type="text" id="size" name="size" data-testid="size-input" required placeholder="S, M, L, XL, or custom">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="condition">Condition *</label>
+                                <select id="condition" name="condition" data-testid="condition-select" required>
+                                    <option value="">Select condition</option>
+                                    <option value="excellent">Excellent</option>
+                                    <option value="good">Good</option>
+                                    <option value="fair">Fair</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="listing_type">Listing Type *</label>
+                                <select id="listing_type" name="listing_type" data-testid="listing-type-select" required>
+                                    <option value="">Select type</option>
+                                    <option value="sell">Sell</option>
+                                    <option value="donate">Donate (Free)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" id="priceGroup" style="display: none;">
+                                <label for="price">Price (₹) *</label>
+                                <input type="number" id="price" name="price" data-testid="price-input" min="0" placeholder="Enter price">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="meeting_location">Meeting Location *</label>
+                                <input type="text" id="meeting_location" name="meeting_location" data-testid="meeting-location-input" required placeholder="e.g., School Main Gate">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="meeting_time">Meeting Time *</label>
+                                <input type="text" id="meeting_time" name="meeting_time" data-testid="meeting-time-input" required placeholder="e.g., After school at 3 PM">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="description">Description (Optional)</label>
+                            <textarea id="description" name="description" data-testid="description-input" rows="3" placeholder="Add any additional details about the uniform"></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="image">Upload Image *</label>
+                            <input type="file" id="image" accept="image/*" data-testid="image-upload-input" required>
+                            <div id="imagePreview" class="image-preview" style="display: none;"></div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" data-testid="submit-uniform-btn">
+                            List Uniform
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="uniformModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
